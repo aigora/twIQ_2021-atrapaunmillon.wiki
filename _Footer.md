@@ -22,3 +22,12 @@ La tercera opción del menú de inicio son las instrucciones del juego. Al elegi
 
 ![](https://github.com/aigora/twIQ_2021-atrapaunmillon/blob/master/images/sobre%20el%20dinero.png)
 
+La última opción del menú de inicio es salir, que sirve para salir del juego y finalizar el programa.
+
+Una vez comience el juego el usuario encontrará una serie de preguntas que deberá contestar acertadamente para poder progresar en el juego.
+
+**IMAGEN PREGUNTA 1**
+
+Dependiendo de las respuestas dadas, el jugador irá perdiendo más o menos dinero. Cuando el usuario se quede sin dinero o termine de resolver la batería de preguntas, habrá terminado la partida.
+
+**IMAGEN PREGUNTA 2**
