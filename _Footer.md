@@ -115,3 +115,59 @@ fclose(aumfichero);
 break;
 
 La tercera opción del menú inicial son las instrucciones, y mediante un printf se imprimirán las instrucciones en pantalla, a continuación con un bucle do-while, se podrá leer el submenú donde se puede elegir entre recibir más información (opciones a, b) o salir de este submenú (opción c), para conseguirlo se ha usado un condicional else if introducido dentro del bucle anteriormente mencionado.
+
+printf("En este juego deberas responder a las preguntas que se te formulen, apostando tu dinero en la(s) respuesta(s) que creas correctas. Tu objetivo es terminar el juego con la mayor cantidad de dinero posible.\n");					
+do{				
+	printf("Para mas informacion pulse:\n");
+	printf("-----------------------\n");
+	printf("a-Tipos de preguntas\n");
+	printf("b-Sobre el dinero\n");
+	printf("c-Salir de este menu\n");
+	printf("-----------------------\n");
+	fflush(stdin);
+	scanf("%c",&info);	
+		if(info=='a'){
+			printf("TIPOS DE PREGUNTAS\n");
+			printf("Se te propondran preguntas sobre temas aleatorios\n");
+		}else if(info=='b'){
+			printf("SOBRE EL DINERO\n");
+			printf("El dinero con el que se juega NO es dinero real.\nEl usuario tras cada pregunta podra ver la cantidad de dinero que le queda\nLa suma de dinero apostado debe ser exactamente igual a la que el usuario tiene.\nEl millon de euros con el que el usuario juega se divide en mil fajos de mil euros indivisibles.\n");
+		}else if(info=='c'){
+			break; 
+		}else{
+			printf("Opcion no disponible\n");
+		}							
+}while(info!='c');				
+break;
+
+La cuarta opción de menú inicial imprimirá “¡Nos vemos otro dia!” y acabará la ejecución del programa.
+
+case 'd':printf("¡Nos vemos otro dia!");
+break;	
+
+Si el usuario ha tecleado la opción 'a' o 'b' en el menú inicial, un condicional del tipo if, será el encargado de iniciar el juego de las preguntas.
+
+Cada pregunta se activará con la función imprimirPregunta (i,preguntai.pregunta, preguntai.respuestaA, preguntai.respuestaB, preguntai.respuestaC), para evitar repetir continuamente un largo código y tenerlo de manera más resumida. En cada pregunta se pedirá al jugador que meta por teclado las cantidades de dinero que pretende apostar en cada una de las posibles respuestas; estas apuestas quedarán registradas en una estructura struct apuestas apuestaPreguntai. Se guardará sólo el dinero apostado en la respuesta correcta, el resto se perderá. Se avisará al usuario del dinero que le queda después de cada pregunta para que sea consciente.
+
+imprimirPregunta (1,pregunta1.pregunta, pregunta1.respuestaA, pregunta1.respuestaB, pregunta1.respuestaC);
+printf("Tienes %d euros\n", dinero);
+do {
+	printf("¿Cuanto apuestas por la opcion A? (Tiene que ser divisible por 1000)\n");
+	do {
+		scanf("%d", &apuestaPregunta1.apuestaA);
+	} while (apuestaPregunta1.apuestaA % 1000 != 0);
+        printf("¿Cuanto apuestas por la opcion B? (Tiene que ser divisible por 1000)\n");
+	do {
+		scanf("%d", &apuestaPregunta1.apuestaB);
+	} while (apuestaPregunta1.apuestaB % 1000 != 0);
+	printf("¿Cuanto apuestas por la opcion C? (Tiene que ser divisible por 1000)\n");
+	do {
+		scanf("%d", &apuestaPregunta1.apuestaC);
+	} while (apuestaPregunta1.apuestaC % 1000 != 0);
+} while (apuestaPregunta1.apuestaA + apuestaPregunta1.apuestaB + apuestaPregunta1.apuestaC != dinero);
+dinero= apuestaPregunta1.apuestaC;
+if (dinero!=0)  {
+	printf("La opcion correcta es la C. Te quedan %d euros\n", dinero);	
+
+**3.- Diagrama de flujo**
+![](https://github.com/aigora/twIQ_2021-atrapaunmillon/blob/master/diagrama%20atrapa%20un%20millon.pdf)	
