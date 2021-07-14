@@ -26,8 +26,92 @@ La última opción del menú de inicio es salir, que sirve para salir del juego 
 
 Una vez comience el juego el usuario encontrará una serie de preguntas que deberá contestar acertadamente para poder progresar en el juego.
 
-**IMAGEN PREGUNTA 1**
+**IMAGENES PREGUNTAS 1 y 2**
 
 Dependiendo de las respuestas dadas, el jugador irá perdiendo más o menos dinero. Cuando el usuario se quede sin dinero o termine de resolver la batería de preguntas, habrá terminado la partida.
 
-**IMAGEN PREGUNTA 2**
+**IMAGENES FINALIZACIÓN DE PARTIDA (sin dinero y después de resolver todas las preguntas)**
+
+**2.- Funcionalidad**
+Para hacer este programa se han usado las librerías stdio.h para poder usar las funciones de entrada (scanf() y fflush()) y salida (printf()) ; y string.h para poder usar la función strcmp.
+
+Todo el menú y las preguntas del juego están englobadas en un bucle do-while que cumple la función de evitar que el programa dé error si el usuario se confunde de opción e introduce una letra incorrecta por teclado.
+
+La función menú  imprime el menú y sus opciones para que el usuario escoja una de ellas. La opción escogida se guarda en la variable char respuesta y al salir de la función el programa lee lo tecleado por el usuario.
+
+printf("ATRAPA UN MILLON\n Bienvenido al menu opciones:\n ");
+		printf("\nIntroduce la opcion:\n");
+		printf("._____________________________.\n");
+		printf("|a-Iniciar sesion para jugar  |\n");
+		printf("|b-Registrarse                |\n");
+		printf("|c-Intrucciones               |\n");
+		printf("|d-Salir                      |\n");
+		printf("|_____________________________|\n");
+	
+		fflush(stdin);
+		scanf("%c",&respuesta);
+
+El menú inicial ha sido programado con switch-case con cuatro casos distintos: 
+En el primero, se inicia sesión para jugar, se llama al fichero usuarios mediante la instrucción aumfichero= fopen("datosUsuarios.txt","r") que abre el fichero datosUsuarios.txt que ha creado anteriormente el usuario y lee todos los datos que hay en el fichero en un vector estructura struct usuario (nombreUsuario[200] y contrasena[200]). En caso de que no haya fichero, la función devolverá un 0, si por lo contrario sí existe el fichero, el programa continuará con normalidad como se relata a continuación. Si se encuentra el fichero, el programa pedirá los datos de inicio de sesión al usuario, el nombre y la contraseña; a continuación los comparará con todos los hallados en el fichero datosUsuarios.txt de forma que si coinciden con otros se permite el inicio de sesión, de lo contrario se avisa de un posible error cometido por el usuario y se vuelve a realizar este paso.
+	aumfichero= fopen("datosUsuarios.txt","r");
+	if(aumfichero==NULL){
+	printf("No se ha podido encontrar el fichero\n");
+	return 0;
+
+	i=0;
+	while(fscanf(aumfichero,"%s %s",&u[i].nombreUsuario ,&u[i].contrasena)!=EOF){
+		numUsuario++;
+		i++;
+	}
+	printf("Hay %d usuarios registrados\n",numUsuario);
+	fclose(aumfichero);
+
+do{
+	printf("Introduzca  nombre de usuario:\n");
+	fflush(stdin);
+	scanf("%s",userName);
+	printf("Introduzca contrasena:\n");
+	fflush(stdin);
+	scanf("%s",password);
+	for(i=0;i<numUsuario;i++){
+		if(strcmp(userName,u[i].nombreUsuario)==0 && strcmp(password,u[i].contrasena)==0){
+		        igual=1;
+		        break;
+		}else{
+			igual=0;
+		}
+	}
+        if(igual==0){
+		printf("Usuario o contrasena son incorrectos.\n");
+	}else{
+		printf("Usuario valido\n");
+	}
+}while(igual==0);
+break;
+
+En la segunda opción del menú inicial se registra al usuario, volvemos a usar la instrucción aumfichero= fopen("datosUsuarios.txt","r") que abre el fichero datosUsuarios.txt para comprobar que exista el fichero datosUsuarios.txt; si es cierto que existe la función, el programa continuará para usar la instrucción aumfichero= fopen("datosUsuarios.txt","w"). Su utilidad es guardar el usuario nuevo en el archivo datosUsuarios.txt. En caso de no haber problemas, se añadirán los datos al vector estructura struct usuario (nombreUsuario[200] y contrasena[200]) y después quedará todo guardado en el fichero.
+
+aumfichero= fopen("datosUsuarios.txt","r");
+if(aumfichero==NULL){
+       printf("No se ha podido encontrar el fichero\n");
+       return 0;
+}
+i=0;
+while(fscanf(aumfichero,"%s %s",u[i].nombreUsuario ,u[i].contrasena)!=EOF){
+	numUsuario++;
+	i++;
+}
+printf("Hay %d usuarios registrados\n",numUsuario);
+fclose(aumfichero);
+printf("Introduzca  nombre de usuario:\n");
+fflush(stdin);
+scanf("%s",u[numUsuario].nombreUsuario);
+printf("Introduzca contrasena:\n");
+fflush(stdin);
+scanf("%s",u[numUsuario].contrasena);
+aumfichero= fopen("datosUsuarios.txt","w");
+fprintf(aumfichero,"%s %s",u[numUsuario].nombreUsuario,u[numUsuario].contrasena);
+fclose(aumfichero);
+break;
+
+La tercera opción del menú inicial son las instrucciones, y mediante un printf se imprimirán las instrucciones en pantalla, a continuación con un bucle do-while, se podrá leer el submenú donde se puede elegir entre recibir más información (opciones a, b) o salir de este submenú (opción c), para conseguirlo se ha usado un condicional else if introducido dentro del bucle anteriormente mencionado.
