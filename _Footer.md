@@ -170,4 +170,4 @@ if (dinero!=0)  {
 	printf("La opcion correcta es la C. Te quedan %d euros\n", dinero);	
 
 **3.- Diagrama de flujo**
-![](https://github.com/aigora/twIQ_2021-atrapaunmillon/blob/master/diagrama%20atrapa%20un%20millon.pdf)	
+A	
